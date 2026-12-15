@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Baut bei jedem Tag "vX.Y.Z" das XPI und die updates.json und hängt beides
+# an ein neues GitHub-Release. Die Version im Tag muss zu PLUGIN_VERSION in
+# scripts/.env passen, sonst bricht der Lauf ab.
+#
+# Ablauf für ein Release:
+#   1. PLUGIN_VERSION in scripts/.env erhöhen, CHANGELOG.md ergänzen
+#   2. git commit -am "Release 1.0.1"
+#   3. git tag v1.0.1 && git push && git push --tags
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Quellcode holen
+        uses: actions/checkout@v5
+
+      - name: Tag gegen Version prüfen
+        run: |
+          set -a
+          . scripts/.env
+          set +a
+          if [ "v${PLUGIN_VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} passt nicht zu PLUGIN_VERSION ${PLUGIN_VERSION} in scripts/.env"
+            exit 1
+          fi
+
+      - name: Syntax der JavaScript-Dateien prüfen
+        run: |
+          for f in src/bootstrap.js src/content/pl_zotero_html_convert.js; do
+            node --check "$f"
+          done
+
+      - name: XPI bauen
+        run: bash scripts/build_xpi.sh --strict
+
+      - name: Release veröffentlichen
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.xpi
+            dist/updates.json
+          generate_release_notes: true

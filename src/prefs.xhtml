@@ -1,0 +1,89 @@
+<vbox id="zotero-prefpane-pl-zotero-html-convert">
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <groupbox>
+    <label><html:h2>PL Zotero HTML Convert</html:h2></label>
+    <label>Konvertiert HTML-Snapshots der markierten Einträge nach PDF oder Markdown.</label>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h3>Ausgabe</html:h3></label>
+    <hbox align="center">
+      <label value="Ziel" />
+      <menulist preference="extensions.pl-zotero-html-convert.outputMode">
+        <menupopup>
+          <menuitem label="Als Anhang am Eintrag" value="attach" />
+          <menuitem label="In Exportordner" value="folder" />
+          <menuitem label="Beides" value="both" />
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Exportordner (leer = ~/Documents/PL-Zotero-HTML-Export)" />
+      <html:input type="text" style="width: 28em" preference="extensions.pl-zotero-html-convert.exportDir" />
+    </hbox>
+    <hbox align="center">
+      <label value="Anhang-Titel ({title} = Headline, {type} = PDF / Markdown)" />
+      <html:input type="text" style="width: 18em" preference="extensions.pl-zotero-html-convert.attachmentTitle" />
+    </hbox>
+    <checkbox label="Vorhandene Ergebnis-Anhänge überspringen" preference="extensions.pl-zotero-html-convert.skipExisting" />
+  </groupbox>
+
+  <groupbox>
+    <label><html:h3>PDF</html:h3></label>
+    <hbox align="center">
+      <label value="Engine" />
+      <menulist preference="extensions.pl-zotero-html-convert.pdfEngine">
+        <menupopup>
+          <menuitem label="Automatisch (Zotero, dann Typst, dann Chrome)" value="auto" />
+          <menuitem label="Zotero (Gecko-Druck, Layout wie Webseite)" value="gecko" />
+          <menuitem label="Pandoc + Typst (sauberer Textsatz)" value="typst" />
+          <menuitem label="Headless Chrome / Edge / Brave" value="chrome" />
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Papier" />
+      <menulist preference="extensions.pl-zotero-html-convert.paperSize">
+        <menupopup>
+          <menuitem label="A4" value="a4" />
+          <menuitem label="US Letter" value="letter" />
+        </menupopup>
+      </menulist>
+    </hbox>
+    <checkbox label="Hintergründe mitdrucken" preference="extensions.pl-zotero-html-convert.printBackgrounds" />
+    <hbox align="center">
+      <label value="Typst-Pfad (leer = automatisch)" />
+      <html:input type="text" style="width: 28em" preference="extensions.pl-zotero-html-convert.typstPath" />
+    </hbox>
+    <hbox>
+      <button label="Typst jetzt herunterladen / aktualisieren"
+              oncommand="Zotero.PLZoteroHTMLConvert.installTypst({ force: true, interactive: true })" />
+    </hbox>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h3>Markdown (Pandoc)</html:h3></label>
+    <hbox align="center">
+      <label value="Pandoc-Format" />
+      <html:input type="text" style="width: 14em" preference="extensions.pl-zotero-html-convert.markdownFormat" />
+    </hbox>
+    <hbox align="center">
+      <label value="Bilder" />
+      <menulist preference="extensions.pl-zotero-html-convert.markdownImages">
+        <menupopup>
+          <menuitem label="In Unterordner extrahieren" value="extract" />
+          <menuitem label="Eingebettet lassen (data-URI)" value="embed" />
+        </menupopup>
+      </menulist>
+    </hbox>
+    <checkbox label="YAML-Frontmatter einfügen" preference="extensions.pl-zotero-html-convert.markdownFrontmatter" />
+    <hbox align="center">
+      <label value="Pandoc-Pfad (leer = automatisch)" />
+      <html:input type="text" style="width: 28em" preference="extensions.pl-zotero-html-convert.pandocPath" />
+    </hbox>
+    <hbox>
+      <button label="Pandoc jetzt herunterladen / aktualisieren"
+              oncommand="Zotero.PLZoteroHTMLConvert.installPandoc({ force: true, interactive: true })" />
+    </hbox>
+  </groupbox>
+</vbox>

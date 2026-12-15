@@ -1,0 +1,11 @@
+# Build-Ergebnisse (werden von scripts/build_xpi.sh erzeugt)
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# Editoren
+.vscode/
+.idea/
+*.swp
